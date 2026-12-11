@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SDK_VERSION = process.env.NABTO_CLIENT_SDK_VERSION || 'v5.15.5';
+const SDK_VERSION = process.env.NABTO_CLIENT_SDK_VERSION || 'v5.16.1';
 const BASE_URL = `https://raw.githubusercontent.com/nabto/nabto-client-sdk-releases/${SDK_VERSION}/lib`;
 
 // vendor dir name -> file in the releases repo
