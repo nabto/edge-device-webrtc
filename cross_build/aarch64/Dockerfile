@@ -70,7 +70,7 @@ RUN make -j 4 install
 
 
 FROM base AS nabto_common
-ARG NABTO_COMMON_VERSION=a72ae1b05cdf71e96f2b4039eac10107d9772e9d
+ARG NABTO_COMMON_VERSION=d61f0e926c32bb155b0172d5dc87665cafa72a04
 WORKDIR /tmp/lib
 RUN curl -sSL https://github.com/nabto/nabto-common/archive/${NABTO_COMMON_VERSION}.tar.gz | tar -xzf - --strip-components=1
 COPY --from=mbedtls /tmp/install /tmp/dependencies
@@ -79,7 +79,7 @@ RUN cmake -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DNABTO_DEVICE_PREFER_SYSTEM_LIBS
 RUN make -j 4 install
 
 FROM base AS nabto_embedded_sdk
-ARG NABTO_EMBEDDED_SDK_VERSION=v5.15.1
+ARG NABTO_EMBEDDED_SDK_VERSION=v5.16.1
 WORKDIR /tmp/lib
 RUN curl -sSL https://github.com/nabto/nabto-embedded-sdk/archive/${NABTO_EMBEDDED_SDK_VERSION}.tar.gz | tar -xzf - --strip-components=1
 COPY --from=mbedtls /tmp/install /tmp/dependencies
@@ -89,7 +89,7 @@ COPY --from=tinycbor /tmp/install /tmp/dependencies
 COPY --from=cjson /tmp/dependencies /tmp/dependencies
 COPY --from=libevent /tmp/dependencies /tmp/dependencies
 WORKDIR /tmp/build
-RUN cmake -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DNABTO_DEVICE_PREFER_SYSTEM_LIBS=ON -DNABTO_DEVICE_BUILD_APPS=OFF -DNABTO_DEVICE_VERSION="5.15.1" -DCMAKE_PREFIX_PATH=/tmp/dependencies -DCMAKE_MODULE_PATH=/tmp/lib/cmake/vcpkg -DCMAKE_INSTALL_PREFIX=/tmp/install /tmp/lib
+RUN cmake -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DNABTO_DEVICE_PREFER_SYSTEM_LIBS=ON -DNABTO_DEVICE_BUILD_APPS=OFF -DNABTO_DEVICE_VERSION="5.16.1" -DCMAKE_PREFIX_PATH=/tmp/dependencies -DCMAKE_MODULE_PATH=/tmp/lib/cmake/vcpkg -DCMAKE_INSTALL_PREFIX=/tmp/install /tmp/lib
 RUN make -j 4 install
 
 FROM base AS libusrsctp
