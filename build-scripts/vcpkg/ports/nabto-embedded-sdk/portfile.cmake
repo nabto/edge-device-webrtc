@@ -1,10 +1,10 @@
-set(REF "a4c5b5866a3278be287a703b09afc44f58d1aa56")
+set(REF "be98240c1d9b0b1039e97f209fd5a973fe99d7fd")
 
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO nabto/nabto-embedded-sdk
     REF ${REF}
-    SHA512 051266aac8ffcd349c25443f7d7facfad807386eb738f1eb82133877d92aa16552962d66b21dd0731d3ddbfc625e7d19c7820b3ec20774ef4335b384c5cd66c6
+    SHA512 d5e090dad7448ce50ab907a2b0e3981d104c638af49fb7f28d67f4f4e85bab37e4b1b87c76a4a8d8c452f5f1db9ec73f72740cc054f46e5a82f54edc655136ec
     HEAD_REF "master"
 )
 

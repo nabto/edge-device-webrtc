@@ -1,6 +1,6 @@
 {
     "name": "nabto-embedded-sdk",
-    "version": "5.15.1",
+    "version": "5.16.1",
     "description": "Nabto Embedded SDK",
     "homepage": "https://github.com/nabto/nabto-embedded-sdk",
     "license": "Apache-2.0",
